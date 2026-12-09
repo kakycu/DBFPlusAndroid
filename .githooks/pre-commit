@@ -1,0 +1,24 @@
+#!/bin/sh
+# Hook de git: antes de cada commit compila el APK y deja la version de
+# distribucion en dist/ dentro del propio repositorio.
+#
+# Se activa con:  git config core.hooksPath .githooks
+#
+# Si la compilacion falla, el commit se cancela.
+
+set -e
+
+ROOT="$(git rev-parse --show-toplevel)"
+cd "$ROOT"
+
+echo "[pre-commit] Compilando APK (debug + release)..."
+if [ -x "./gradlew" ]; then
+    ./gradlew assembleDebug assembleRelease distReleaseApk --console=plain -q
+else
+    ./gradlew.bat assembleDebug assembleRelease distReleaseApk --console=plain -q
+fi
+
+echo "[pre-commit] Agregando APK de distribucion al commit..."
+git add -f dist/DBFPlusUnicornio.apk
+
+echo "[pre-commit] Listo: dist/DBFPlusUnicornio.apk actualizado."
