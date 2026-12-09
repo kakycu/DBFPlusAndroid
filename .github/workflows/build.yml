@@ -24,13 +24,20 @@ jobs:
           distribution: temurin
           java-version: '21'
 
-      # El runner ubuntu-latest ya trae el SDK de Android y ANDROID_HOME.
-      # No usamos android-actions/setup-android porque intenta instalar el
-      # paquete "tools", retirado de las imagenes recientes, y falla.
+      # El runner ubuntu-latest ya trae el SDK de Android y ANDROID_HOME,
+      # pero sdkmanager no esta en el PATH. Se localiza dentro de
+      # cmdline-tools para no depender de android-actions/setup-android.
       - name: Instalar plataforma y build-tools
         run: |
-          yes | sdkmanager --licenses > /dev/null || true
-          sdkmanager "platform-tools" "platforms;android-36" "build-tools;36.0.0"
+          SDKMANAGER="$(find "$ANDROID_HOME/cmdline-tools" -type f -name sdkmanager | head -n 1)"
+          if [ -z "$SDKMANAGER" ]; then
+            echo "No se encontro sdkmanager en $ANDROID_HOME/cmdline-tools"
+            ls -R "$ANDROID_HOME/cmdline-tools" || true
+            exit 1
+          fi
+          echo "Usando $SDKMANAGER"
+          yes | "$SDKMANAGER" --licenses > /dev/null || true
+          "$SDKMANAGER" "platform-tools" "platforms;android-36" "build-tools;36.0.0"
 
       - name: Cache de Gradle
         uses: actions/cache@v4
