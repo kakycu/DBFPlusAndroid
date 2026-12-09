@@ -78,7 +78,8 @@ object UpdateDialogs {
             content = box,
             positiveText = null,
             negativeText = "Cancelar",
-            cancelable = true,
+            // No se cierra tocando fuera ni con Atras: solo con Cancelar.
+            cancelable = false,
             showHeader = false,
             onDismiss = {
                 rotate.cancel()
