@@ -74,7 +74,9 @@ jobs:
           ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
           ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
         run: |
-          echo "$ANDROID_KEYSTORE_BASE64" | base64 -d > release.keystore
+          # El build resuelve storeFile relativo al modulo app/, asi que el
+          # keystore debe quedar en app/release.keystore.
+          echo "$ANDROID_KEYSTORE_BASE64" | base64 -d > app/release.keystore
           cat > keystore.properties <<EOF
           storeFile=release.keystore
           storePassword=$ANDROID_KEYSTORE_PASSWORD

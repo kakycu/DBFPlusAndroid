@@ -209,7 +209,7 @@ object UpdateDialogs {
         box.addView(label)
 
         val note = TextView(host).apply {
-            text = "Descargando DBFPlus $version con DownloadManager…"
+            text = "Descargando DBFPlus $version…"
             textSize = 14f
             setTextColor(
                 MaterialColors.getColor(this, com.google.android.material.R.attr.colorOnSurfaceVariant)
@@ -224,7 +224,9 @@ object UpdateDialogs {
             content = box,
             positiveText = null,
             negativeText = "Cancelar",
-            cancelable = true,
+            // No se cierra tocando fuera ni con Atras: solo con el boton
+            // Cancelar, para no perder el progreso por un toque accidental.
+            cancelable = false,
             onDismiss = onCancel
         )
         return DownloadProgress(dialog, bar, label)
