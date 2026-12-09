@@ -63,7 +63,7 @@ object UpdateChecker {
             val tag = json.optString("tag_name").trim()
             if (tag.isEmpty()) throw IOException("La release no tiene etiqueta de version")
 
-            val notes = json.optString("body").trim()
+            val notes = readNotes(json)
             val assets = json.optJSONArray("assets") ?: JSONArray()
 
             var apkUrl: String? = null
@@ -97,6 +97,17 @@ object UpdateChecker {
         } finally {
             conn.disconnect()
         }
+    }
+
+    /**
+     * Lee las novedades de la release sin devolver nunca el literal "null":
+     * la API entrega `"body": null` cuando la release no tiene descripcion y
+     * `optString` lo convierte en la cadena "null".
+     */
+    private fun readNotes(json: JSONObject): String {
+        if (json.isNull("body")) return ""
+        val raw = json.optString("body").trim()
+        return if (raw.equals("null", ignoreCase = true)) "" else raw
     }
 
     /** "v1.2.3" / "V1.2.3" -> "1.2.3". */

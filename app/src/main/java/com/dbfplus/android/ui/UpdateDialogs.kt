@@ -96,7 +96,8 @@ object UpdateDialogs {
         info: UpdateInfo,
         onUpdate: () -> Unit
     ) {
-        val notes = info.notes.trim()
+        // La API puede devolver "body": null; se descarta para no mostrar "null".
+        val notes = info.notes.trim().takeUnless { it.isEmpty() || it.equals("null", ignoreCase = true) }.orEmpty()
         val message = buildString {
             append("Tienes la versión ")
             append(current)
@@ -107,6 +108,8 @@ object UpdateDialogs {
                 append("\n\n")
                 append(notes.take(700))
                 if (notes.length > 700) append("…")
+            } else {
+                append("\n\nIncluye mejoras y correcciones.")
             }
         }
         Modal.show(
@@ -230,6 +233,10 @@ object UpdateDialogs {
             cancelable = false,
             onDismiss = onCancel
         )
+        // Refuerzo explicito: aunque cambie el comportamiento por defecto del
+        // modal, esta ventana nunca debe cerrarse al tocar fuera.
+        dialog.setCancelable(false)
+        dialog.setCanceledOnTouchOutside(false)
         return DownloadProgress(dialog, bar, label)
     }
 
