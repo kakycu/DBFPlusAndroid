@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- Android 12+ muestra primero su splash de sistema; lo pintamos con los
+         mismos colores y el mismo unicornio para que la transicion no salte. -->
+    <style name="Theme.DbfPlus.Splash" parent="Theme.DbfPlus.Splash.Base">
+        <item name="android:windowSplashScreenBackground">@color/splash_bg</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@drawable/splash_unicorn</item>
+        <item name="android:windowSplashScreenIconBackgroundColor">@color/splash_glow</item>
+        <item name="android:windowSplashScreenAnimationDuration">250</item>
+    </style>
+</resources>

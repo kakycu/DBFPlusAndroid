@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <item
+        android:icon="@drawable/ic_tools"
+        android:title="Herramientas">
+        <menu>
+            <item
+                android:id="@+id/action_mysql_ddl"
+                android:icon="@drawable/ic_columns"
+                android:title="DDL (ALTER TABLE, índices...)" />
+            <item
+                android:id="@+id/action_mysql_query"
+                android:icon="@drawable/ic_search"
+                android:title="Constructor de consultas" />
+            <item
+                android:id="@+id/action_mysql_validation"
+                android:icon="@drawable/ic_info"
+                android:title="Reglas de validación" />
+        </menu>
+    </item>
+
+    <item
+        android:icon="@drawable/ic_database"
+        android:title="Datos">
+        <menu>
+            <item
+                android:id="@+id/action_mysql_import"
+                android:icon="@drawable/ic_import"
+                android:title="Importar datos" />
+            <item
+                android:id="@+id/action_mysql_export"
+                android:icon="@drawable/ic_export"
+                android:title="Exportar datos" />
+            <item
+                android:id="@+id/action_mysql_drop_tables"
+                android:icon="@drawable/ic_delete"
+                android:title="Eliminar tablas…" />
+        </menu>
+    </item>
+
+    <item
+        android:id="@+id/action_mysql_reset_widths"
+        android:icon="@drawable/ic_columns"
+        android:title="Restablecer anchos de columna" />
+
+    <item
+        android:id="@+id/action_mysql_refresh"
+        android:icon="@drawable/ic_refresh"
+        android:title="Actualizar tabla" />
+
+    <item
+        android:id="@+id/action_mysql_about"
+        android:icon="@drawable/ic_info"
+        android:title="Acerca de MySQL" />
+
+    <item
+        android:id="@+id/action_mysql_reconnect"
+        android:icon="@drawable/ic_refresh"
+        android:title="Reconectar" />
+
+    <item
+        android:id="@+id/action_mysql_disconnect"
+        android:icon="@drawable/ic_exit"
+        android:title="Cerrar conexión" />
+
+    <item
+        android:id="@+id/action_theme"
+        android:icon="@drawable/ic_theme"
+        android:title="Tema">
+        <menu>
+            <group android:checkableBehavior="single">
+                <item android:id="@+id/action_theme_system" android:checkable="true" android:title="Seguir al sistema" />
+                <item android:id="@+id/action_theme_light" android:checkable="true" android:title="Claro" />
+                <item android:id="@+id/action_theme_dark" android:checkable="true" android:title="Oscuro" />
+            </group>
+        </menu>
+    </item>
+</menu>

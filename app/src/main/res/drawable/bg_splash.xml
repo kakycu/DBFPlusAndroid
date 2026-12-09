@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- Fondo principal: verde profundo con un degradado diagonal suave. -->
+    <item>
+        <shape android:shape="rectangle">
+            <gradient
+                android:angle="135"
+                android:centerColor="#0E3A1B"
+                android:endColor="#04140A"
+                android:startColor="#04140A"
+                android:type="linear" />
+        </shape>
+    </item>
+
+    <!-- Halo central detras del unicornio. -->
+    <item
+        android:width="460dp"
+        android:height="460dp"
+        android:gravity="center">
+        <shape android:shape="oval">
+            <gradient
+                android:centerColor="#2E4C8B57"
+                android:endColor="#00000000"
+                android:gradientRadius="230dp"
+                android:startColor="#663C9A5B"
+                android:type="radial" />
+        </shape>
+    </item>
+
+    <!-- Resplandor inferior, muy tenue, para dar profundidad. -->
+    <item
+        android:width="620dp"
+        android:height="240dp"
+        android:gravity="bottom|center_horizontal">
+        <shape android:shape="oval">
+            <gradient
+                android:centerColor="#1FF4D58D"
+                android:endColor="#00000000"
+                android:gradientRadius="310dp"
+                android:startColor="#33F4D58D"
+                android:type="radial" />
+        </shape>
+    </item>
+</layer-list>

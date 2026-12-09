@@ -1,0 +1,28 @@
+<resources>
+    <string name="app_name">DBF Plus Android</string>
+    <string name="open_file">Abrir archivo (.dbf / .sqlite)</string>
+    <string name="open_file_short">Abrir archivo</string>
+    <string name="open_folder">Abrir carpeta</string>
+    <string name="empty_title">Sin tabla abierta</string>
+    <string name="empty_subtitle">Abre un .dbf, una base SQLite (.db/.sqlite) o una carpeta con tus archivos. Si la tabla usa memo (.dbt/.fpt) o la base usa WAL, conviene abrir la carpeta.</string>
+    <string name="recent">Recientes</string>
+    <string name="search_hint">Buscar en la tabla...</string>
+    <string name="new_record">Nuevo</string>
+    <string name="edit_record">Editar</string>
+    <string name="delete_record">Borrar</string>
+    <string name="save">Guardar</string>
+    <string name="export_csv">Exportar CSV</string>
+    <string name="structure">Estructura</string>
+    <string name="pack">Compactar</string>
+    <string name="zap">Vaciar</string>
+    <string name="about">Acerca de</string>
+    <string name="splash_tagline">Editor de tablas DBF y SQLite</string>
+    <string name="splash_enter">ENTRAR</string>
+    <string name="splash_developer_label">Desarrollado por</string>
+    <string name="splash_company">UnicornioSoftware (USC)</string>
+    <string name="splash_unicorn_desc">Unicornio de UnicornioSoftware (USC)</string>
+    <string name="support_email">unicorniosoftwarecuba@gmail.com</string>
+    <string name="changelog_title">Novedades 1.0.5</string>
+    <string name="changelog_text">• Exportación MySQL a DBF en 4 formatos (dBASE III/IV, FoxPro 2.x, Visual FoxPro), ZIP y mapeo de columnas.\n• Tablas MySQL sin límite de 300 registros.\n• Deshacer la última edición (hasta 30 cambios).\n• Reemplazar texto en todos los registros.\n• Correcciones de acentos y ñ (UTF-8 / windows-1252).</string>
+    <string name="legal_text">Implementación independiente del formato DBF; no contiene código del DBFPlus original.</string>
+</resources>

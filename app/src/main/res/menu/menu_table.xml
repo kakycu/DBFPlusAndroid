@@ -1,0 +1,255 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <item
+        android:icon="@drawable/ic_folder"
+        android:title="Archivo">
+        <menu>
+            <item
+                android:id="@+id/action_new_table"
+                android:icon="@drawable/ic_new"
+                android:title="Nueva tabla" />
+            <item
+                android:id="@+id/action_open"
+                android:icon="@drawable/ic_open"
+                android:title="Abrir otra tabla" />
+            <item
+                android:id="@+id/action_save"
+                android:icon="@drawable/ic_save"
+                android:title="Guardar" />
+            <item
+                android:id="@+id/action_save_as"
+                android:icon="@drawable/ic_save"
+                android:title="Guardar como..." />
+            <item
+                android:id="@+id/action_import"
+                android:icon="@drawable/ic_open"
+                android:title="Importar CSV / XLSX..." />
+            <item
+                android:id="@+id/action_export"
+                android:icon="@drawable/ic_export"
+                android:title="Exportar..." />
+            <item
+                android:id="@+id/action_print"
+                android:icon="@drawable/ic_print"
+                android:title="Imprimir" />
+            <item
+                android:id="@+id/action_exit"
+                android:icon="@drawable/ic_exit"
+                android:title="Salir" />
+        </menu>
+    </item>
+
+    <item
+        android:icon="@drawable/ic_edit"
+        android:title="Edición">
+        <menu>
+            <item
+                android:id="@+id/action_first"
+                android:icon="@drawable/ic_first_page"
+                android:title="Primer registro" />
+            <item
+                android:id="@+id/action_prev"
+                android:icon="@drawable/ic_chevron_left"
+                android:title="Registro anterior" />
+            <item
+                android:id="@+id/action_next"
+                android:icon="@drawable/ic_chevron_right"
+                android:title="Registro siguiente" />
+            <item
+                android:id="@+id/action_last"
+                android:icon="@drawable/ic_last_page"
+                android:title="Último registro" />
+            <item
+                android:id="@+id/action_insert"
+                android:icon="@drawable/ic_new"
+                android:title="Insertar registro" />
+            <item
+                android:id="@+id/action_delete"
+                android:icon="@drawable/ic_delete"
+                android:title="Borrar / recuperar registro" />
+            <item
+                android:id="@+id/action_copy_row"
+                android:icon="@drawable/ic_copy"
+                android:title="Copiar fila" />
+            <item
+                android:id="@+id/action_undo"
+                android:icon="@drawable/ic_refresh"
+                android:title="Deshacer última edición" />
+            <item
+                android:id="@+id/action_memo"
+                android:icon="@drawable/ic_form"
+                android:title="Ver / editar memo" />
+        </menu>
+    </item>
+
+    <item
+        android:icon="@drawable/ic_search"
+        android:title="Buscar">
+        <menu>
+            <item
+                android:id="@+id/action_search"
+                android:icon="@drawable/ic_search"
+                android:title="Buscar valor..." />
+            <item
+                android:id="@+id/action_word_search"
+                android:icon="@drawable/ic_search"
+                android:title="Buscar palabra..." />
+            <item
+                android:id="@+id/action_filter"
+                android:icon="@drawable/ic_filter"
+                android:title="Filtrar tabla..." />
+            <item
+                android:id="@+id/action_filter_clear"
+                android:icon="@drawable/ic_filter"
+                android:title="Quitar filtro" />
+            <item
+                android:id="@+id/action_replace"
+                android:icon="@drawable/ic_search"
+                android:title="Reemplazar en todos..." />
+        </menu>
+    </item>
+
+    <item
+        android:icon="@drawable/ic_eye"
+        android:title="Ver">
+        <menu>
+            <item
+                android:id="@+id/action_columns"
+                android:icon="@drawable/ic_columns"
+                android:title="Mostrar / ocultar columnas" />
+            <item
+                android:id="@+id/action_goto_column"
+                android:icon="@drawable/ic_columns"
+                android:title="Ir a columna" />
+            <item
+                android:id="@+id/action_resize"
+                android:icon="@drawable/ic_columns"
+                android:title="Ajustar anchos de columna" />
+            <item
+                android:id="@+id/action_form_view"
+                android:icon="@drawable/ic_form"
+                android:title="Vista de formulario" />
+            <item
+                android:id="@+id/action_table_structure"
+                android:icon="@drawable/ic_columns"
+                android:title="Estructura de la tabla" />
+            <item
+                android:id="@+id/action_show_deleted"
+                android:checkable="true"
+                android:icon="@drawable/ic_delete"
+                android:title="Mostrar registros borrados" />
+            <item
+                android:id="@+id/action_enlarge"
+                android:icon="@drawable/ic_rows_more"
+                android:title="Filas más altas" />
+            <item
+                android:id="@+id/action_reduce"
+                android:icon="@drawable/ic_rows_less"
+                android:title="Filas más bajas" />
+        </menu>
+    </item>
+
+    <item
+        android:icon="@drawable/ic_list"
+        android:title="Registro">
+        <menu>
+            <item
+                android:id="@+id/action_record_count"
+                android:icon="@drawable/ic_table"
+                android:title="Contar registros" />
+            <item
+                android:id="@+id/action_visual_count"
+                android:icon="@drawable/ic_table"
+                android:title="Contar registros visibles" />
+            <item
+                android:id="@+id/action_record_size"
+                android:icon="@drawable/ic_info"
+                android:title="Tamaño de registro" />
+        </menu>
+    </item>
+
+    <item
+        android:icon="@drawable/ic_columns"
+        android:title="Columna">
+        <menu>
+            <item
+                android:id="@+id/action_add_field"
+                android:icon="@drawable/ic_new"
+                android:title="Añadir campo" />
+            <item
+                android:id="@+id/action_remove_field"
+                android:icon="@drawable/ic_delete"
+                android:title="Estructura / eliminar campo" />
+        </menu>
+    </item>
+
+    <item
+        android:icon="@drawable/ic_table"
+        android:title="Tabla">
+        <menu>
+            <item
+                android:id="@+id/action_table_info"
+                android:icon="@drawable/ic_info"
+                android:title="Información de tabla" />
+            <item
+                android:id="@+id/action_pack"
+                android:icon="@drawable/ic_delete"
+                android:title="Compactar (quitar borrados)" />
+            <item
+                android:id="@+id/action_zap"
+                android:icon="@drawable/ic_delete"
+                android:title="Vaciar tabla" />
+            <item
+                android:id="@+id/action_table_type"
+                android:icon="@drawable/ic_table"
+                android:title="Tipo de tabla" />
+            <item
+                android:id="@+id/action_refresh"
+                android:icon="@drawable/ic_refresh"
+                android:title="Recargar" />
+        </menu>
+    </item>
+
+    <item
+        android:icon="@drawable/ic_key"
+        android:title="Índice">
+        <menu>
+            <item
+                android:id="@+id/action_index_create"
+                android:icon="@drawable/ic_new"
+                android:title="Crear índice..." />
+            <item
+                android:id="@+id/action_indexes"
+                android:icon="@drawable/ic_table"
+                android:title="Ver / usar índices" />
+            <item
+                android:id="@+id/action_reindex"
+                android:icon="@drawable/ic_refresh"
+                android:title="Reindexar" />
+            <item
+                android:id="@+id/action_index_clear"
+                android:icon="@drawable/ic_filter"
+                android:title="Quitar orden de índice" />
+        </menu>
+    </item>
+
+    <item
+        android:id="@+id/action_about"
+        android:icon="@drawable/ic_info"
+        android:title="Acerca de" />
+
+    <item
+        android:id="@+id/action_theme"
+        android:icon="@drawable/ic_theme"
+        android:title="Tema">
+        <menu>
+            <group android:checkableBehavior="single">
+                <item android:id="@+id/action_theme_system" android:checkable="true" android:title="Seguir al sistema" />
+                <item android:id="@+id/action_theme_light" android:checkable="true" android:title="Claro" />
+                <item android:id="@+id/action_theme_dark" android:checkable="true" android:title="Oscuro" />
+            </group>
+        </menu>
+    </item>
+</menu>

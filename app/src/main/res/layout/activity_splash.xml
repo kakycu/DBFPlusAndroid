@@ -1,0 +1,251 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/splashRoot"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/bg_splash"
+    android:clickable="true"
+    android:focusable="true">
+
+    <!-- Pequenas estrellas decorativas. -->
+    <ImageView
+        android:layout_width="26dp"
+        android:layout_height="26dp"
+        android:layout_gravity="top|end"
+        android:layout_marginTop="86dp"
+        android:layout_marginEnd="46dp"
+        android:alpha="0.20"
+        android:rotation="12"
+        android:src="@drawable/ic_sparkle" />
+
+    <ImageView
+        android:layout_width="15dp"
+        android:layout_height="15dp"
+        android:layout_gravity="top|start"
+        android:layout_marginTop="164dp"
+        android:layout_marginStart="52dp"
+        android:alpha="0.16"
+        android:src="@drawable/ic_sparkle" />
+
+    <ImageView
+        android:layout_width="11dp"
+        android:layout_height="11dp"
+        android:layout_gravity="bottom|start"
+        android:layout_marginStart="44dp"
+        android:layout_marginBottom="188dp"
+        android:alpha="0.22"
+        android:rotation="-18"
+        android:src="@drawable/ic_sparkle" />
+
+    <!-- Cuatro estrellas mas, repartidas por los bordes. -->
+    <ImageView
+        android:layout_width="9dp"
+        android:layout_height="9dp"
+        android:layout_gravity="top|start"
+        android:layout_marginTop="262dp"
+        android:layout_marginStart="26dp"
+        android:alpha="0.13"
+        android:rotation="24"
+        android:src="@drawable/ic_sparkle" />
+
+    <ImageView
+        android:layout_width="13dp"
+        android:layout_height="13dp"
+        android:layout_gravity="top|end"
+        android:layout_marginTop="360dp"
+        android:layout_marginEnd="28dp"
+        android:alpha="0.15"
+        android:rotation="-12"
+        android:src="@drawable/ic_sparkle" />
+
+    <ImageView
+        android:layout_width="18dp"
+        android:layout_height="18dp"
+        android:layout_gravity="bottom|end"
+        android:layout_marginEnd="62dp"
+        android:layout_marginBottom="252dp"
+        android:alpha="0.18"
+        android:rotation="18"
+        android:src="@drawable/ic_sparkle" />
+
+    <ImageView
+        android:layout_width="8dp"
+        android:layout_height="8dp"
+        android:layout_gravity="bottom|center_horizontal"
+        android:layout_marginBottom="96dp"
+        android:alpha="0.12"
+        android:rotation="-25"
+        android:src="@drawable/ic_sparkle" />
+
+    <!-- Dos estrellas de mayor tamano para romper la simetria. -->
+    <ImageView
+        android:layout_width="26dp"
+        android:layout_height="26dp"
+        android:layout_gravity="top|start"
+        android:layout_marginTop="556dp"
+        android:layout_marginStart="26dp"
+        android:alpha="0.18"
+        android:rotation="15"
+        android:src="@drawable/ic_sparkle" />
+
+    <ImageView
+        android:layout_width="30dp"
+        android:layout_height="30dp"
+        android:layout_gravity="top|end"
+        android:layout_marginTop="598dp"
+        android:layout_marginEnd="32dp"
+        android:alpha="0.20"
+        android:rotation="-20"
+        android:src="@drawable/ic_sparkle" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        android:paddingTop="24dp"
+        android:paddingBottom="24dp">
+
+        <Space
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_horizontal"
+            android:orientation="vertical"
+            android:paddingLeft="32dp"
+            android:paddingRight="32dp">
+
+            <!-- Dos versiones del emblema (azul y verde) que se funden
+                 suavemente entre si durante la presentacion. -->
+            <FrameLayout
+                android:id="@+id/splashArt"
+                android:layout_width="300dp"
+                android:layout_height="wrap_content">
+
+                <ImageView
+                    android:id="@+id/splashBlue"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:adjustViewBounds="true"
+                    android:contentDescription="@string/splash_unicorn_desc"
+                    android:src="@drawable/splash_azul" />
+
+                <ImageView
+                    android:id="@+id/splashGreen"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:adjustViewBounds="true"
+                    android:alpha="0"
+                    android:contentDescription="@string/splash_unicorn_desc"
+                    android:src="@drawable/splash_verde" />
+            </FrameLayout>
+
+            <TextView
+                android:id="@+id/splashBrand"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="20dp"
+                android:letterSpacing="0.05"
+                android:textColor="#FFFFFFFF"
+                android:textSize="34sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/splashTagline"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:gravity="center"
+                android:letterSpacing="0.03"
+                android:text="@string/splash_tagline"
+                android:textColor="#C9E4CF"
+                android:textSize="14sp" />
+
+            <!-- Mientras duran las animaciones gira el indicador; al terminar
+                 se oculta y en su lugar aparece el boton de entrar. -->
+            <FrameLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="26dp">
+
+                <ProgressBar
+                    android:id="@+id/splashProgress"
+                    style="?android:attr/progressBarStyle"
+                    android:layout_width="30dp"
+                    android:layout_height="30dp"
+                    android:layout_gravity="center"
+                    android:indeterminateTint="@color/splash_gold" />
+
+                <com.dbfplus.android.ui.MetallicShineButton
+                    android:id="@+id/splashEnter"
+                    android:layout_width="wrap_content"
+                    android:layout_height="54dp"
+                    android:layout_gravity="center"
+                    android:letterSpacing="0.22"
+                    android:minWidth="212dp"
+                    android:paddingLeft="34dp"
+                    android:paddingRight="34dp"
+                    android:text="@string/splash_enter"
+                    android:textColor="#10240D"
+                    android:textSize="16sp"
+                    android:textStyle="bold"
+                    android:visibility="gone" />
+            </FrameLayout>
+        </LinearLayout>
+
+        <Space
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1" />
+
+        <LinearLayout
+            android:id="@+id/splashCredits"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_horizontal"
+            android:orientation="vertical"
+            android:paddingLeft="24dp"
+            android:paddingRight="24dp"
+            android:paddingBottom="18dp">
+
+            <View
+                android:layout_width="36dp"
+                android:layout_height="2dp"
+                android:layout_marginBottom="11dp"
+                android:background="@color/splash_gold" />
+
+            <TextView
+                android:id="@+id/splashCompany"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="3dp"
+                android:autoSizeMaxTextSize="16sp"
+                android:autoSizeMinTextSize="11sp"
+                android:autoSizeStepGranularity="1sp"
+                android:autoSizeTextType="uniform"
+                android:gravity="center"
+                android:letterSpacing="0.02"
+                android:maxLines="1"
+                android:textColor="@color/splash_gold"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- Selector de tema en la esquina superior derecha (encima de todo). -->
+    <ImageButton
+        android:id="@+id/splashTheme"
+        android:layout_width="44dp"
+        android:layout_height="44dp"
+        android:layout_gravity="top|end"
+        android:layout_marginTop="12dp"
+        android:layout_marginEnd="12dp"
+        android:background="?attr/selectableItemBackgroundBorderless"
+        android:contentDescription="Tema"
+        android:src="@drawable/ic_theme"
+        android:tint="#FFFFFF"
+        android:elevation="8dp" />
+</FrameLayout>

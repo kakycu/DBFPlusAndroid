@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Aviso flotante: tarjeta compacta con icono, mensaje, boton de cierre y
+     barra de progreso inferior, segun el diseno de referencia. -->
+<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/toastCard"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    app:cardCornerRadius="10dp"
+    app:cardElevation="8dp"
+    app:strokeWidth="0dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="top"
+            android:orientation="horizontal"
+            android:paddingLeft="16dp"
+            android:paddingTop="13dp"
+            android:paddingRight="10dp"
+            android:paddingBottom="13dp">
+
+            <ImageView
+                android:id="@+id/toastIcon"
+                android:layout_width="20dp"
+                android:layout_height="20dp"
+                android:layout_marginTop="1dp"
+                android:contentDescription="@null"
+                android:src="@drawable/ic_info" />
+
+            <TextView
+                android:id="@+id/toastText"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="12dp"
+                android:layout_weight="1"
+                android:lineSpacingExtra="2dp"
+                android:maxLines="6"
+                android:textColor="#FFFFFFFF"
+                android:textSize="14sp" />
+
+            <ImageButton
+                android:id="@+id/toastClose"
+                android:layout_width="30dp"
+                android:layout_height="30dp"
+                android:layout_marginStart="2dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="Cerrar"
+                android:padding="7dp"
+                android:src="@drawable/ic_close"
+                android:alpha="0.8" />
+        </LinearLayout>
+
+        <View
+            android:id="@+id/toastProgress"
+            android:layout_width="match_parent"
+            android:layout_height="3dp"
+            android:background="#73FFFFFF" />
+    </LinearLayout>
+</com.google.android.material.card.MaterialCardView>

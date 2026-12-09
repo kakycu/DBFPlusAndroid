@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Bloque de datos: fondo verde y barra verde a la izquierda. -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <shape android:shape="rectangle">
+            <solid android:color="#234523" />
+        </shape>
+    </item>
+    <item
+        android:width="4dp"
+        android:gravity="left">
+        <shape android:shape="rectangle">
+            <solid android:color="#4CAF50" />
+        </shape>
+    </item>
+</layer-list>

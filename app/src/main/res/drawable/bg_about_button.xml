@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <!-- Boton "Volver": solo borde verde, como el diseno de referencia. -->
+    <solid android:color="#00000000" />
+    <corners android:radius="30dp" />
+    <stroke
+        android:width="1.5dp"
+        android:color="#4CAF50" />
+</shape>

@@ -1,0 +1,57 @@
+<resources>
+    <style name="Theme.DbfPlus" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/brand</item>
+        <item name="colorOnPrimary">#FFFFFF</item>
+        <item name="android:statusBarColor">?attr/colorPrimary</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="popupMenuStyle">@style/Widget.DbfPlus.PopupMenu</item>
+        <item name="actionOverflowMenuStyle">@style/Widget.DbfPlus.PopupMenu.Overflow</item>
+    </style>
+
+    <!-- Menus emergentes con el verde de la aplicacion. -->
+    <style name="Widget.DbfPlus.PopupMenu" parent="Widget.Material3.PopupMenu">
+        <item name="android:popupBackground">@drawable/bg_menu_popup</item>
+        <item name="android:popupElevation">10dp</item>
+        <item name="android:itemTextAppearance">@style/TextAppearance.DbfPlus.PopupMenuItem</item>
+    </style>
+
+    <style name="Widget.DbfPlus.PopupMenu.Overflow" parent="Widget.DbfPlus.PopupMenu">
+        <item name="android:overlapAnchor">true</item>
+    </style>
+
+    <style name="TextAppearance.DbfPlus.PopupMenuItem" parent="TextAppearance.Material3.BodyLarge">
+        <item name="android:textColor">?attr/colorOnSurface</item>
+        <item name="android:textSize">15sp</item>
+    </style>
+
+    <!-- Base del splash: fondo oscuro fijo y barras del sistema integradas. -->
+    <style name="Theme.DbfPlus.Splash.Base" parent="Theme.Material3.Dark.NoActionBar">
+        <item name="colorPrimary">@color/brand</item>
+        <item name="colorOnPrimary">#FFFFFF</item>
+        <item name="android:windowBackground">@drawable/bg_splash</item>
+        <item name="android:windowFullscreen">true</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@color/splash_bg</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightNavigationBar">false</item>
+    </style>
+
+    <style name="Theme.DbfPlus.Splash" parent="Theme.DbfPlus.Splash.Base" />
+
+    <style name="CellText">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">match_parent</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:paddingLeft">8dp</item>
+        <item name="android:paddingRight">8dp</item>
+        <item name="android:maxLines">1</item>
+        <item name="android:ellipsize">end</item>
+        <item name="android:textSize">13sp</item>
+        <item name="android:fontFamily">monospace</item>
+    </style>
+
+    <style name="ModalAnimation" parent="android:style/Animation.Dialog">
+        <item name="android:windowEnterAnimation">@anim/modal_in</item>
+        <item name="android:windowExitAnimation">@anim/modal_out</item>
+    </style>
+</resources>

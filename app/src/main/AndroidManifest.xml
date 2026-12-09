@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- Conexion al servidor MySQL/MariaDB de la red local. -->
+    <uses-permission android:name="android.permission.INTERNET" />
+
+    <application
+        android:allowBackup="true"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:roundIcon="@mipmap/ic_launcher"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.DbfPlus">
+
+        <activity
+            android:name=".ui.SplashActivity"
+            android:exported="true"
+            android:theme="@style/Theme.DbfPlus.Splash">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- Pantalla de inicio. Tambien recibe los archivos que otras apps
+             mandan abrir ("Abrir con...", adjuntos de correo o mensajeria). -->
+        <activity
+            android:name=".ui.MainActivity"
+            android:exported="true"
+            android:launchMode="singleTop">
+
+            <!-- Tipos MIME que algunos gestores asignan a DBF y SQLite. -->
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:mimeType="application/x-dbf" />
+                <data android:mimeType="application/dbf" />
+                <data android:mimeType="application/x-dbase" />
+                <data android:mimeType="application/x-sqlite" />
+                <data android:mimeType="application/x-sqlite3" />
+                <data android:mimeType="application/vnd.sqlite3" />
+            </intent-filter>
+
+            <!-- La mayoria de gestores no conocen estas extensiones y mandan
+                 */* o application/octet-stream: se reconocen por la ruta.
+                 Hacen falta dos filtros: uno con mimeType (intents que SI
+                 llevan tipo) y otro sin el (intents sin tipo). «.*» es comodin
+                 y el punto se toma literal. -->
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="content" android:host="*" android:mimeType="*/*" android:pathPattern=".*.dbf" />
+                <data android:scheme="content" android:host="*" android:mimeType="*/*" android:pathPattern=".*.DBF" />
+                <data android:scheme="content" android:host="*" android:mimeType="*/*" android:pathPattern=".*.sqlite" />
+                <data android:scheme="content" android:host="*" android:mimeType="*/*" android:pathPattern=".*.SQLITE" />
+                <data android:scheme="content" android:host="*" android:mimeType="*/*" android:pathPattern=".*.sqlite3" />
+                <data android:scheme="content" android:host="*" android:mimeType="*/*" android:pathPattern=".*.SQLITE3" />
+                <data android:scheme="content" android:host="*" android:mimeType="*/*" android:pathPattern=".*.db3" />
+                <data android:scheme="content" android:host="*" android:mimeType="*/*" android:pathPattern=".*.DB3" />
+                <data android:scheme="content" android:host="*" android:mimeType="*/*" android:pathPattern=".*.db" />
+                <data android:scheme="content" android:host="*" android:mimeType="*/*" android:pathPattern=".*.DB" />
+                <data android:scheme="content" android:host="*" android:mimeType="*/*" android:pathPattern=".*.s3db" />
+                <data android:scheme="content" android:host="*" android:mimeType="*/*" android:pathPattern=".*.sl3" />
+            </intent-filter>
+
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="content" android:host="*" android:pathPattern=".*.dbf" />
+                <data android:scheme="content" android:host="*" android:pathPattern=".*.DBF" />
+                <data android:scheme="content" android:host="*" android:pathPattern=".*.sqlite" />
+                <data android:scheme="content" android:host="*" android:pathPattern=".*.SQLITE" />
+                <data android:scheme="content" android:host="*" android:pathPattern=".*.sqlite3" />
+                <data android:scheme="content" android:host="*" android:pathPattern=".*.SQLITE3" />
+                <data android:scheme="content" android:host="*" android:pathPattern=".*.db3" />
+                <data android:scheme="content" android:host="*" android:pathPattern=".*.DB3" />
+                <data android:scheme="content" android:host="*" android:pathPattern=".*.db" />
+                <data android:scheme="content" android:host="*" android:pathPattern=".*.DB" />
+                <data android:scheme="content" android:host="*" android:pathPattern=".*.s3db" />
+                <data android:scheme="content" android:host="*" android:pathPattern=".*.sl3" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".ui.TableActivity"
+            android:exported="false"
+            android:parentActivityName=".ui.MainActivity"
+            android:windowSoftInputMode="adjustResize" />
+
+        <activity
+            android:name=".ui.NewTableActivity"
+            android:exported="false"
+            android:parentActivityName=".ui.MainActivity"
+            android:windowSoftInputMode="adjustResize" />
+
+        <activity
+            android:name=".ui.SqliteActivity"
+            android:exported="false"
+            android:parentActivityName=".ui.MainActivity"
+            android:windowSoftInputMode="adjustResize" />
+
+        <!-- configChanges evita que al girar se recree la pantalla y se pierda
+             la tabla abierta (volvia a la lista de tablas). -->
+        <activity
+            android:name=".ui.MySqlActivity"
+            android:exported="false"
+            android:parentActivityName=".ui.MainActivity"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden"
+            android:windowSoftInputMode="adjustResize" />
+    </application>
+
+</manifest>

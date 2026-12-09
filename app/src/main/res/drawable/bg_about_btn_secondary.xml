@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Boton secundario del About: solo borde verde. -->
+<ripple xmlns:android="http://schemas.android.com/apk/res/android"
+    android:color="#334CAF50">
+    <item>
+        <shape android:shape="rectangle">
+            <solid android:color="#00000000" />
+            <stroke
+                android:width="2dp"
+                android:color="#4CAF50" />
+        </shape>
+    </item>
+</ripple>

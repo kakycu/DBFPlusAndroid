@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="brand">#1B5E20</color>
+    <color name="brand_dark">#0D3B12</color>
+    <color name="splash_bg">#04140A</color>
+    <color name="splash_glow">#0E3A1B</color>
+    <color name="splash_gold">#F4D58D</color>
+    <color name="row_even">#FFFFFFFF</color>
+    <color name="row_odd">#FFF3F6F3</color>
+    <color name="row_deleted">#FFFFE0E0</color>
+    <color name="header_bg">#FFE0E8E0</color>
+    <color name="grid_line">#FFCFD8CF</color>
+</resources>
