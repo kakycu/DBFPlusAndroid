@@ -1,10 +1,18 @@
 package com.dbfplus.android.ui
 
+import android.app.DownloadManager
+import android.app.Dialog
+import android.content.Context
 import android.content.Intent
 import android.database.sqlite.SQLiteDatabase
 import android.net.Uri
+import android.os.Build
 import android.os.Bundle
+import android.os.Environment
+import android.os.Handler
+import android.os.Looper
 import android.provider.DocumentsContract
+import android.provider.Settings
 import android.view.Menu
 import android.view.MenuItem
 import android.widget.ArrayAdapter
@@ -14,9 +22,12 @@ import android.widget.ListView
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.widget.Toolbar
+import androidx.core.content.FileProvider
 import androidx.documentfile.provider.DocumentFile
 import com.dbfplus.android.R
 import com.dbfplus.android.dbf.DbfTable
+import com.dbfplus.android.update.UpdateChecker
+import com.dbfplus.android.update.UpdateInfo
 import org.json.JSONArray
 import org.json.JSONObject
 import java.io.File
@@ -30,6 +41,13 @@ class MainActivity : AppCompatActivity() {
     private lateinit var listRecent: ListView
 
     private val io = Executors.newSingleThreadExecutor()
+
+    // --- Comprobador de actualizaciones ---
+    private val updateHandler = Handler(Looper.getMainLooper())
+    private var updateDownloadId = -1L
+    private var updatePoll: Runnable? = null
+    private var updateCheckToken = 0
+    private var updateDialog: Dialog? = null
 
     private data class Recent(val name: String, val path: String, val uri: String)
 
@@ -221,6 +239,7 @@ class MainActivity : AppCompatActivity() {
             R.id.action_open_folder -> { pickFolder(); true }
             R.id.action_clear_recents -> { confirmClearRecents(); true }
             R.id.action_open_mysql -> { showMysqlDialog(); true }
+            R.id.action_check_updates -> { checkForUpdates(); true }
             R.id.action_about -> { showAbout(); true }
             R.id.action_exit -> { confirmCloseApp(); true }
             R.id.action_theme_system -> { ThemePrefs.set(this, 0); pendingToast = "Tema: seguir al sistema"; ThemePrefs.apply(this); item.isChecked = true; true }
@@ -256,6 +275,10 @@ class MainActivity : AppCompatActivity() {
     }
 
     override fun onDestroy() {
+        updatePoll?.let { updateHandler.removeCallbacks(it) }
+        updatePoll = null
+        updateDialog?.dismiss()
+        updateDialog = null
         super.onDestroy()
         io.shutdownNow()
     }
@@ -1012,6 +1035,257 @@ class MainActivity : AppCompatActivity() {
                 dialog.dismiss()
             }
         )
+    }
+
+    // ------------------------------------------------------ actualizaciones
+
+    private fun currentVersionName(): String = try {
+        packageManager.getPackageInfo(packageName, 0).versionName ?: "?"
+    } catch (_: Exception) {
+        "?"
+    }
+
+    /**
+     * Consulta las Releases de GitHub en segundo plano con un modal animado.
+     * Si hay una version mas nueva, ofrece descargarla con DownloadManager.
+     */
+    private fun checkForUpdates() {
+        if (isFinishing || isDestroyed) return
+        updateDialog?.dismiss()
+        updateDialog = null
+        val token = ++updateCheckToken
+        val current = currentVersionName()
+
+        val checking = UpdateDialogs.showChecking(this) {
+            // Cancelado por el usuario (boton, atras o tocar fuera).
+            if (token == updateCheckToken) {
+                updateCheckToken++
+                updateDialog = null
+            }
+        }
+        updateDialog = checking
+
+        io.execute {
+            val result = runCatching { UpdateChecker.fetchLatest() }
+            runOnUiThread {
+                if (isFinishing || isDestroyed) return@runOnUiThread
+                if (token != updateCheckToken) return@runOnUiThread
+                if (updateDialog === checking) updateDialog = null
+                checking.dismiss()
+                result.onSuccess { info ->
+                    if (UpdateChecker.isNewer(info.version, current)) {
+                        UpdateDialogs.showUpdateAvailable(this, current, info) {
+                            startUpdateDownload(info)
+                        }
+                    } else {
+                        UpdateDialogs.showNoUpdate(this, current)
+                    }
+                }.onFailure { e ->
+                    if (e is UpdateChecker.NoReleaseException) {
+                        UpdateDialogs.showNoRelease(this, current)
+                    } else {
+                        UpdateDialogs.showCheckError(this, Errors.humanize(e)) {
+                            checkForUpdates()
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    /**
+     * Descarga el APK con DownloadManager y refresca un modal con el
+     * porcentaje real. Al terminar ofrece abrir el instalador de Android.
+     */
+    private fun startUpdateDownload(info: UpdateInfo) {
+        if (isFinishing || isDestroyed) return
+        cancelUpdateDownload()
+
+        val dir = getExternalFilesDir(Environment.DIRECTORY_DOWNLOADS)
+        if (dir == null) {
+            UpdateDialogs.showDownloadError(
+                this,
+                "No hay almacenamiento disponible para guardar la actualización."
+            )
+            return
+        }
+
+        val dm = getSystemService(Context.DOWNLOAD_SERVICE) as DownloadManager
+        val fileName = "DBFPlusUnicornio-${info.version}.apk"
+        val dest = File(dir, fileName)
+        if (dest.exists()) dest.delete()
+
+        val request = DownloadManager.Request(Uri.parse(info.apkUrl))
+            .setTitle("DBFPlus ${info.version}")
+            .setDescription("Descargando actualización")
+            .setMimeType("application/vnd.android.package-archive")
+            .setNotificationVisibility(
+                DownloadManager.Request.VISIBILITY_VISIBLE_NOTIFY_COMPLETED
+            )
+            .setDestinationInExternalFilesDir(
+                this,
+                Environment.DIRECTORY_DOWNLOADS,
+                fileName
+            )
+
+        updateDownloadId = try {
+            dm.enqueue(request)
+        } catch (e: Exception) {
+            UpdateDialogs.showDownloadError(
+                this,
+                "No se pudo iniciar la descarga: ${Errors.humanize(e)}"
+            )
+            return
+        }
+
+        val progress = UpdateDialogs.showDownloadProgress(this, info.version) {
+            cancelUpdateDownload()
+        }
+        updateDialog = progress.dialog
+        pollUpdateDownload(dm, progress, dest, info)
+    }
+
+    private fun pollUpdateDownload(
+        dm: DownloadManager,
+        progress: UpdateDialogs.DownloadProgress,
+        dest: File,
+        info: UpdateInfo
+    ) {
+        val id = updateDownloadId
+        if (id == -1L) return
+        val runnable = object : Runnable {
+            override fun run() {
+                if (isFinishing || isDestroyed) return
+                var keep = true
+                try {
+                    dm.query(DownloadManager.Query().setFilterById(id))?.use { c ->
+                        if (!c.moveToFirst()) return@use
+                        val status = c.getInt(
+                            c.getColumnIndexOrThrow(DownloadManager.COLUMN_STATUS)
+                        )
+                        val done = c.getLong(
+                            c.getColumnIndexOrThrow(DownloadManager.COLUMN_BYTES_DOWNLOADED_SO_FAR)
+                        )
+                        val total = c.getLong(
+                            c.getColumnIndexOrThrow(DownloadManager.COLUMN_TOTAL_SIZE_BYTES)
+                        )
+                        when (status) {
+                            DownloadManager.STATUS_SUCCESSFUL -> {
+                                keep = false
+                                updateDownloadId = -1L
+                                progress.dialog.dismiss()
+                                if (dest.exists()) {
+                                    UpdateDialogs.showInstallReady(this@MainActivity, info.version) {
+                                        installApk(dest)
+                                    }
+                                } else {
+                                    UpdateDialogs.showDownloadError(
+                                        this@MainActivity,
+                                        "El archivo descargado no se encontró."
+                                    )
+                                }
+                            }
+                            DownloadManager.STATUS_FAILED -> {
+                                keep = false
+                                updateDownloadId = -1L
+                                val reason = c.getInt(
+                                    c.getColumnIndexOrThrow(DownloadManager.COLUMN_REASON)
+                                )
+                                progress.dialog.dismiss()
+                                UpdateDialogs.showDownloadError(
+                                    this@MainActivity,
+                                    UpdateDialogs.downloadReason(reason)
+                                ) {
+                                    startUpdateDownload(info)
+                                }
+                            }
+                            else -> {
+                                val percent = if (total > 0) {
+                                    ((done * 100) / total).toInt().coerceIn(0, 100)
+                                } else {
+                                    0
+                                }
+                                progress.update(percent, done, total)
+                            }
+                        }
+                    }
+                } catch (_: Exception) {
+                    keep = false
+                    updateDownloadId = -1L
+                    progress.dialog.dismiss()
+                    UpdateDialogs.showDownloadError(
+                        this@MainActivity,
+                        "Se perdió el estado de la descarga."
+                    )
+                }
+                if (keep) {
+                    updateHandler.postDelayed(this, 500)
+                } else {
+                    updatePoll = null
+                }
+            }
+        }
+        updatePoll = runnable
+        updateHandler.post(runnable)
+    }
+
+    private fun cancelUpdateDownload() {
+        updatePoll?.let { updateHandler.removeCallbacks(it) }
+        updatePoll = null
+        if (updateDownloadId != -1L) {
+            try {
+                (getSystemService(Context.DOWNLOAD_SERVICE) as DownloadManager)
+                    .remove(updateDownloadId)
+            } catch (_: Exception) { }
+            updateDownloadId = -1L
+        }
+    }
+
+    /** Abre el instalador de Android con el APK descargado. */
+    private fun installApk(file: File) {
+        if (!file.exists()) {
+            Notify.error(this, "El APK descargado no existe")
+            return
+        }
+        // Android 8+ exige autorizar a la app para instalar apps desconocidas.
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O &&
+            !packageManager.canRequestPackageInstalls()
+        ) {
+            Modal.confirm(
+                this,
+                "Permiso para instalar",
+                "Android necesita que autorices a DBFPlus para instalar aplicaciones. " +
+                    "Se abrirán los ajustes; activa «Permitir desde esta fuente» y vuelve a intentarlo.",
+                confirmText = "Abrir ajustes"
+            ) {
+                try {
+                    startActivity(
+                        Intent(
+                            Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES,
+                            Uri.parse("package:$packageName")
+                        )
+                    )
+                } catch (e: Exception) {
+                    Notify.error(this, "No se pudieron abrir los ajustes: ${Errors.humanize(e)}")
+                }
+            }
+            return
+        }
+        try {
+            val uri = FileProvider.getUriForFile(this, "$packageName.fileprovider", file)
+            val intent = Intent(Intent.ACTION_VIEW).apply {
+                setDataAndType(uri, "application/vnd.android.package-archive")
+                addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+                addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+            }
+            startActivity(intent)
+        } catch (e: Exception) {
+            Modal.info(
+                this,
+                "No se pudo instalar",
+                "No se encontró un instalador de APK en el dispositivo: ${Errors.humanize(e)}"
+            )
+        }
     }
 
     companion object {

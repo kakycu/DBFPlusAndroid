@@ -222,4 +222,27 @@ También se puede abrir la carpeta `DBFPlusAndroid` con Android Studio y darle R
 
 ---
 
+## 10. Git: build automático y CI
+
+El repositorio incluye un hook que compila el APK **antes de cada commit** y deja
+la versión de distribución en `dist/DBFPlusUnicornio.apk`, dentro del repo. Si la
+compilación falla, el commit se cancela.
+
+Activarlo una vez por clon:
+
+```bash
+git config core.hooksPath .githooks
+```
+
+Además, GitHub Actions (`.github/workflows/build.yml`) compila en cada push a
+`main` y publica una Release con el APK al crear un tag `vX.Y.Z`. Para firmar el
+release en CI hay que configurar estos secrets en el repositorio:
+
+- `ANDROID_KEYSTORE_BASE64` (keystore en base64)
+- `ANDROID_KEYSTORE_PASSWORD`
+- `ANDROID_KEY_ALIAS`
+- `ANDROID_KEY_PASSWORD`
+
+---
+
 © 2026 UnicornioSoftware (USC).

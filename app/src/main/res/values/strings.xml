@@ -16,6 +16,7 @@
     <string name="pack">Compactar</string>
     <string name="zap">Vaciar</string>
     <string name="about">Acerca de</string>
+    <string name="check_updates">Buscar actualizaciones</string>
     <string name="splash_tagline">Editor de tablas DBF y SQLite</string>
     <string name="splash_enter">ENTRAR</string>
     <string name="splash_developer_label">Desarrollado por</string>

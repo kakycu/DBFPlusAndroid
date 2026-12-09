@@ -55,7 +55,8 @@ object Modal {
         onPositive: (() -> Unit)? = null,
         onNegative: (() -> Unit)? = null,
         onNeutral: (() -> Unit)? = null,
-        showHeader: Boolean = true
+        showHeader: Boolean = true,
+        onDismiss: (() -> Unit)? = null
     ): Dialog {
         val host = context.findActivity() ?: context
         val dialog = Dialog(host)
@@ -196,6 +197,7 @@ object Modal {
         dialog.setOnDismissListener {
             view.viewTreeObserver.removeOnGlobalLayoutListener(layoutListener)
             dialogRoots.remove(view)
+            onDismiss?.invoke()
         }
         return dialog
     }

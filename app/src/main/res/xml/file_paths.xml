@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Rutas que FileProvider puede compartir con el instalador de Android.
+     El APK de actualizacion se guarda en la carpeta privada de descargas
+     externas de la app (getExternalFilesDir(DIRECTORY_DOWNLOADS)). -->
+<paths>
+    <external-files-path name="downloads" path="Download/" />
+    <files-path name="internal" path="." />
+    <cache-path name="cache" path="." />
+</paths>
