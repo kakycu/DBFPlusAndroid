@@ -104,4 +104,3 @@ jobs:
         with:
           files: |
             dist/DBFPlusUnicornio.apk
-            app/build/outputs/apk/debug/app-debug.apk
