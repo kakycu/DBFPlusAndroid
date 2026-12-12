@@ -3,7 +3,6 @@ package com.dbfplus.android.ui
 import android.content.Intent
 import android.os.Bundle
 import android.view.ViewGroup
-import android.widget.ArrayAdapter
 import android.widget.LinearLayout
 import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.widget.Toolbar
@@ -63,7 +62,7 @@ class NewTableActivity : AppCompatActivity() {
             findViewById<android.view.View>(R.id.typeLayout).visibility = android.view.View.GONE
             findViewById<com.google.android.material.textfield.TextInputLayout>(R.id.nameLayout).hint = "Nombre del archivo (sin .db3)"
         } else {
-            typeInput.setAdapter(ArrayAdapter(this, android.R.layout.simple_list_item_1, typeLabels.map { it.first }))
+            typeInput.setAdapter(UiKit.dropdownAdapter(this, typeLabels.map { it.first }))
             typeInput.setText(typeLabels[0].first, false)
         }
 

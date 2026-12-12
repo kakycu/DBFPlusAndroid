@@ -1,8 +1,6 @@
-# DBFPlus 1.0.9
+# DBFPlus 1.0.10
 
-- **Menú principal**: *Tema* ahora aparece justo encima de *Buscar actualización*.
-- **Módulo DBF**: *Tema* aparece encima de *Acerca de*.
-- **Módulo SQLite (db3)**: *Tema* aparece encima de *Acerca de SQLite*.
-- **Módulo MySQL**: *Tema* aparece encima de *Acerca de MySQL*.
+- **Nueva tabla DBF**: el desplegable de tipo vuelve a mostrar los 6 formatos (dBASE III, dBASE III con memo, dBASE IV, dBASE IV con memo, FoxPro 2.x con memo y Visual FoxPro). Antes solo aparecían los que empezaban por el texto ya seleccionado.
+- **Tipo de campo**: el desplegable de tipo de campo también muestra la lista completa (C, N, F, D, L, M, I, B, Y, T) sin filtrarse por la opción actual.
 
-Incluye también las correcciones de la 1.0.8: los modales de búsqueda y descarga no se cierran al tocar fuera, y las novedades nunca muestran `null`.
+Incluye los cambios de la 1.0.9: *Tema* encima de *Buscar actualización* y de *Acerca de* en cada módulo.

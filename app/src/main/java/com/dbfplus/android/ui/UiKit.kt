@@ -10,6 +10,7 @@ import android.view.Gravity
 import android.view.View
 import android.view.ViewGroup
 import android.widget.ArrayAdapter
+import android.widget.Filter
 import android.widget.LinearLayout
 import android.widget.ScrollView
 import android.widget.TextView
@@ -163,11 +164,41 @@ object UiKit {
         val auto = MaterialAutoCompleteTextView(layout.context).apply {
             inputType = InputType.TYPE_NULL
             isCursorVisible = false
-            setAdapter(ArrayAdapter(context, android.R.layout.simple_list_item_1, items))
+            setAdapter(dropdownAdapter(context, items))
             if (items.isNotEmpty()) setText(selected ?: items.first(), false)
         }
         layout.addView(auto)
         return layout
+    }
+
+    /**
+     * Adaptador para desplegables de seleccion. El AutoCompleteTextView filtra
+     * la lista segun el texto que ya tiene escrito; como estos desplegables
+     * traen la opcion actual seleccionada, el filtro ocultaba todas las demas
+     * (por ejemplo solo dejaba ver "dBASE III" y "dBASE III con memo").
+     * Este filtro devuelve siempre todas las opciones.
+     */
+    fun dropdownAdapter(context: Context, items: List<String>): ArrayAdapter<String> =
+        AllItemsAdapter(context, items)
+
+    private class AllItemsAdapter(
+        context: Context,
+        private val entries: List<String>
+    ) : ArrayAdapter<String>(context, android.R.layout.simple_list_item_1, entries) {
+
+        private val showAll = object : Filter() {
+            override fun performFiltering(constraint: CharSequence?): FilterResults =
+                FilterResults().apply {
+                    values = entries
+                    count = entries.size
+                }
+
+            override fun publishResults(constraint: CharSequence?, results: FilterResults?) {
+                notifyDataSetChanged()
+            }
+        }
+
+        override fun getFilter(): Filter = showAll
     }
 
     fun scroll(context: Context, content: View): ScrollView = ScrollView(context).apply {
