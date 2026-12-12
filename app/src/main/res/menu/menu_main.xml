@@ -27,6 +27,19 @@
         android:title="Conectar a MySQL..."
         app:showAsAction="never" />
     <item
+        android:id="@+id/action_theme"
+        android:icon="@drawable/ic_theme"
+        android:title="Tema"
+        app:showAsAction="never">
+        <menu>
+            <group android:checkableBehavior="single">
+                <item android:id="@+id/action_theme_system" android:checkable="true" android:title="Seguir al sistema" />
+                <item android:id="@+id/action_theme_light" android:checkable="true" android:title="Claro" />
+                <item android:id="@+id/action_theme_dark" android:checkable="true" android:title="Oscuro" />
+            </group>
+        </menu>
+    </item>
+    <item
         android:id="@+id/action_check_updates"
         android:icon="@drawable/ic_refresh"
         android:title="@string/check_updates"
@@ -41,17 +54,4 @@
         android:icon="@drawable/ic_exit"
         android:title="Cerrar aplicación"
         app:showAsAction="never" />
-    <item
-        android:id="@+id/action_theme"
-        android:icon="@drawable/ic_theme"
-        android:title="Tema"
-        app:showAsAction="never">
-        <menu>
-            <group android:checkableBehavior="single">
-                <item android:id="@+id/action_theme_system" android:checkable="true" android:title="Seguir al sistema" />
-                <item android:id="@+id/action_theme_light" android:checkable="true" android:title="Claro" />
-                <item android:id="@+id/action_theme_dark" android:checkable="true" android:title="Oscuro" />
-            </group>
-        </menu>
-    </item>
 </menu>

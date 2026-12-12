@@ -228,11 +228,6 @@
         android:title="Información de la base" />
 
     <item
-        android:id="@+id/action_sqlite_about"
-        android:icon="@drawable/ic_info"
-        android:title="Acerca de SQLite" />
-
-    <item
         android:id="@+id/action_theme"
         android:icon="@drawable/ic_theme"
         android:title="Tema">
@@ -244,4 +239,9 @@
             </group>
         </menu>
     </item>
+
+    <item
+        android:id="@+id/action_sqlite_about"
+        android:icon="@drawable/ic_info"
+        android:title="Acerca de SQLite" />
 </menu>

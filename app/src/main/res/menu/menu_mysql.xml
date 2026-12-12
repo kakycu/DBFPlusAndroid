@@ -51,6 +51,19 @@
         android:title="Actualizar tabla" />
 
     <item
+        android:id="@+id/action_theme"
+        android:icon="@drawable/ic_theme"
+        android:title="Tema">
+        <menu>
+            <group android:checkableBehavior="single">
+                <item android:id="@+id/action_theme_system" android:checkable="true" android:title="Seguir al sistema" />
+                <item android:id="@+id/action_theme_light" android:checkable="true" android:title="Claro" />
+                <item android:id="@+id/action_theme_dark" android:checkable="true" android:title="Oscuro" />
+            </group>
+        </menu>
+    </item>
+
+    <item
         android:id="@+id/action_mysql_about"
         android:icon="@drawable/ic_info"
         android:title="Acerca de MySQL" />
@@ -64,17 +77,4 @@
         android:id="@+id/action_mysql_disconnect"
         android:icon="@drawable/ic_exit"
         android:title="Cerrar conexión" />
-
-    <item
-        android:id="@+id/action_theme"
-        android:icon="@drawable/ic_theme"
-        android:title="Tema">
-        <menu>
-            <group android:checkableBehavior="single">
-                <item android:id="@+id/action_theme_system" android:checkable="true" android:title="Seguir al sistema" />
-                <item android:id="@+id/action_theme_light" android:checkable="true" android:title="Claro" />
-                <item android:id="@+id/action_theme_dark" android:checkable="true" android:title="Oscuro" />
-            </group>
-        </menu>
-    </item>
 </menu>

@@ -236,11 +236,6 @@
     </item>
 
     <item
-        android:id="@+id/action_about"
-        android:icon="@drawable/ic_info"
-        android:title="Acerca de" />
-
-    <item
         android:id="@+id/action_theme"
         android:icon="@drawable/ic_theme"
         android:title="Tema">
@@ -252,4 +247,9 @@
             </group>
         </menu>
     </item>
+
+    <item
+        android:id="@+id/action_about"
+        android:icon="@drawable/ic_info"
+        android:title="Acerca de" />
 </menu>
